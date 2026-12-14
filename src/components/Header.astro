@@ -1,0 +1,23 @@
+---
+import { site, url } from '../data/site';
+const home = url('/');
+const base = Astro.url.pathname === home ? '' : home;
+---
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand"     href={home} aria-label={`${site.name} – accueil`}>
+          <img src={url('/images/logo.png')} alt="" width="60" height="39" />
+      <span>{site.name}</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href={`${base}#cours`}>Les cours</a>
+      <a href={`${base}#horaires`}>Horaires</a>
+      <a href={`${base}#calendrier`}>Calendrier</a>
+      <a href={`${base}#tarifs`}>Tarifs</a>
+      <a href={`${base}#professeur`}>À propos</a>
+      <a href={`${base}#faq`}>FAQ</a>
+      <a class="btn btn-sm" href={`${base}#contact`}>Me contacter</a>
+    </nav>
+  </div>
+</header>

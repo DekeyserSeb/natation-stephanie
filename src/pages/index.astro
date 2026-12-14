@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Calendar from '../components/Calendar.astro';
+import { site, season, url, locations, pricing, pricingNote, features, benefits, teacher, faq } from '../data/site';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout>
+  <Header />
+  <main id="contenu">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow reveal">{site.name}</p>
+          <h1 class="reveal">Des heures<br /><span class="script">de nage</span></h1>
+          <p class="badge reveal">Cours 100 % féminin</p>
+          <p class="lead reveal">Natation tous niveaux en petits groupes, dans une piscine privée chauffée à 32 °C et sans chlore.</p>
+          <div class="cta reveal">
+            <a class="btn btn-lg" href="#contact">Demander des renseignements</a>
+            <a class="btn btn-ghost btn-lg" href={`tel:${site.phoneLink}`}><Icon name="phone" /> {site.phone}</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="arch"><img src={url('/images/nageuse-provisoire.jpg')} alt="Nageuse en bonnet de bain dans une piscine" width="460" height="600" fetchpriority="high" /></div>
+          <div class="float f1"><strong>6</strong> femmes max</div>
+          <div class="float f2"><strong>32°</strong> sans chlore</div>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c240 60 480 60 720 0s480-60 720 0v60H0z"/></svg>
+    </section>
+
+    <!-- COURS -->
+    <section id="cours" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Nager, <span class="script">autrement</span></h2>
+        <div class="features">
+          {features.map((f, i) => (
+            <article class="feature reveal" style={`--d:${i * 80}ms`}>
+              <span class="feature-ico"><Icon name={f.icon as any} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="why reveal">
+          <h3><Icon name="heart" /> Pourquoi nous rejoindre ?</h3>
+          <ul>
+            {benefits.map((b) => <li><Icon name="check" /> {b}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORAIRES -->
+    <section id="horaires" class="section section-blue">
+      <div class="wrap">
+        <h2 class="reveal"><Icon name="clock" /> Les créneaux <span class="script">horaires</span></h2>
+        <div class="locations">
+          {locations.map((l) => {
+            const days = [...new Set(l.slots.map((s) => s.day))];
+            return (
+              <article class="loc reveal">
+                <header>
+                  <h3>{l.name}</h3>
+                  <p><Icon name="pin" /> {l.address}, {l.city}</p>
+                </header>
+                <div class="days">
+                  {days.map((d) => (
+                    <div class="day">
+                      <h4>{d}</h4>
+                      <ul>
+                        {l.slots.filter((s) => s.day === d).map((s) => <li>{s.time}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p class="center reveal">Piscine privée, chauffée à 32 °C, sans chlore. Année {season.label} : de septembre à juin, <a href="#calendrier">voir le calendrier</a>.</p>
+      </div>
+    </section>
+
+    <Calendar />
+
+    <!-- TARIFS -->
+    <section id="tarifs" class="section">
+      <div class="wrap narrow">
+        <h2 class="reveal">Nos <span class="script">tarifs</span></h2>
+        <div class="prices">
+          {pricing.map((p) => (
+            <article class="price reveal">
+              <p class="price-name">{p.name}</p>
+              <p class="price-meta">{p.duration} · {p.period}</p>
+              <p class="price-val">{p.price}<span> €</span></p>
+            </article>
+          ))}
+        </div>
+        <p class="center reveal">{pricingNote}</p>
+      </div>
+    </section>
+
+    <!-- PROFESSEUR -->
+    <section id="professeur" class="section section-sand">
+      <div class="wrap narrow">
+        <h2 class="reveal">Votre <span class="script">professeure</span></h2>
+        <div class="teacher reveal">
+          {teacher.photo && <img src={teacher.photo} alt={`Portrait de ${teacher.name}`} width="240" height="300" loading="lazy" />}
+          <div>
+            <h3>{teacher.name}</h3>
+            {teacher.paragraphs.length
+              ? teacher.paragraphs.map((p) => <p>{p}</p>)
+              : <p>Présentation à venir.</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="wrap narrow">
+        <h2 class="reveal">Questions <span class="script">fréquentes</span></h2>
+        <div class="faq">
+          {faq.map((f) => (
+            <details class="reveal">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-night">
+      <div class="wrap contact">
+        <div class="contact-info reveal">
+          <h2>Plus d'informations <span class="script">et inscriptions</span></h2>
+          <p>Laissez-moi vos coordonnées et vos disponibilités : je vous rappelle personnellement.</p>
+          <p class="big-phone"><a href={`tel:${site.phoneLink}`}><Icon name="phone" /> {site.phone}</a></p>
+          <p><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></p>
+          {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.city}</p>)}
+        </div>
+        <div class="contact-form reveal">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

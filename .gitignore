@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+*.exe
+tools/**/bin/
+tools/**/obj/
+tools/**/publish*/
+Affiche*.png

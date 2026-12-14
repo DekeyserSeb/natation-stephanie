@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import { site, locations, url } from '../data/site';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  name: site.name,
+  description: site.description,
+  telephone: site.phone,
+  email: site.email,
+  url: Astro.site?.toString(),
+  address: locations.map((l) => ({
+    '@type': 'PostalAddress',
+    streetAddress: l.address,
+    addressLocality: l.city,
+    addressCountry: 'BE',
+  })),
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A1F5C" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="apple-touch-icon" href={url('/favicon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('/images/nageuse-provisoire.jpg'), Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <slot />
+    <script>
+      // Header qui change au scroll
+      const header = document.querySelector('.header');
+      const onScroll = () => header?.classList.toggle('is-solid', window.scrollY > 30);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Menu mobile
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.querySelector('.nav');
+      btn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('is-open') ?? false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      nav?.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          btn?.setAttribute('aria-expanded', 'false');
+        }),
+      );
+
+      // Apparition au scroll
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        items.forEach((i) => io.observe(i));
+      } else {
+        items.forEach((i) => i.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

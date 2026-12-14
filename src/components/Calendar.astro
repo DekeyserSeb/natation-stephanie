@@ -1,0 +1,67 @@
+---
+import { buildCalendar } from '../data/calendar';
+import { locations, season, vacations, holidays } from '../data/site';
+
+const months = buildCalendar();
+const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section id="calendrier" class="section section-sand">
+  <div class="wrap">
+    <h2 class="reveal"><span class="script">Calendrier</span> {season.label}</h2>
+    <p class="center cal-intro reveal">
+      Les cours ont lieu de septembre à juin, selon le calendrier scolaire de la Fédération Wallonie-Bruxelles.
+      <strong>Il n'y a pas cours pendant les semaines de vacances scolaires ni les jours fériés.</strong>
+    </p>
+
+    <ul class="cal-legend reveal" aria-label="Légende">
+      {locations.map((l) => <li><span class={`dot dot-${l.id}`}></span> {l.name}</li>)}
+      <li><span class="dot dot-off"></span> Pas de cours</li>
+    </ul>
+
+    <div class="cal-grid">
+      {months.map((m) => (
+        <article class="cal reveal">
+          <header>
+            <h3>{m.title}</h3>
+            <span>{m.lessonCount} jour{m.lessonCount > 1 ? 's' : ''} de cours</span>
+          </header>
+          <table>
+            <thead>
+              <tr>{weekdays.map((w) => <th scope="col">{w}</th>)}</tr>
+            </thead>
+            <tbody>
+              {m.weeks.map((week) => (
+                <tr>
+                  {week.map((d) => {
+                    if (!d.inMonth) return <td class="empty"></td>;
+                    const label = d.lessons.length
+                      ? `${fmt(d.date)} : ${d.lessons.map((l) => `${l.location} ${l.times.join(', ')}`).join(' ; ')}`
+                      : d.closed
+                        ? `${fmt(d.date)} : pas de cours (${d.closed})`
+                        : fmt(d.date);
+                    return (
+                      <td class:list={['day-cell', { has: d.lessons.length > 0, off: !!d.closed, out: d.outOfSeason }]} title={label}>
+                        <span class="n">{d.day}</span>
+                        {d.lessons.map((l) => <span class={`dot dot-${l.locationId}`} aria-hidden="true"></span>)}
+                        <span class="sr-only">{label}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
+      ))}
+    </div>
+
+    <div class="cal-holidays reveal">
+      <h3>Pas de cours pendant</h3>
+      <ul>
+        {vacations.map((v) => <li><strong>{v.name}</strong> : du {fmt(v.from)} au {fmt(v.to)}</li>)}
+        {holidays.map((h) => <li><strong>{h.name}</strong> : {fmt(h.date)}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,162 @@
+---
+import { locations, courseTypes, formConfig, url } from '../data/site';
+---
+<form
+  id="contact-form"
+  name="contact"
+  method="POST"
+  data-endpoint={formConfig.endpoint}
+  data-key={formConfig.accessKey}
+  data-merci={url('/merci/')}
+  novalidate
+>
+  <input type="hidden" name="subject" value="Nouvelle demande de renseignements – cours de natation" />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="prenom">Prénom *</label>
+      <input id="prenom" name="prenom" type="text" autocomplete="given-name" required />
+      <span class="err" data-for="prenom"></span>
+    </div>
+    <div class="field">
+      <label for="nom">Nom *</label>
+      <input id="nom" name="nom" type="text" autocomplete="family-name" required />
+      <span class="err" data-for="nom"></span>
+    </div>
+    <div class="field">
+      <label for="telephone">Téléphone *</label>
+      <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="0474 00 00 00" />
+      <span class="err" data-for="telephone"></span>
+    </div>
+    <div class="field">
+      <label for="email">Adresse e-mail *</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <span class="err" data-for="email"></span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="cours">Type de cours souhaité *</label>
+    <select id="cours" name="cours" required>
+      <option value="">Choisir…</option>
+      {courseTypes.map((c) => <option value={c.label}>{c.label}</option>)}
+    </select>
+    <span class="err" data-for="cours"></span>
+  </div>
+
+  <fieldset class="field" id="slots-group">
+    <legend>Jours et horaires qui m'intéressent * <small>(plusieurs choix possibles)</small></legend>
+    {locations.map((l) => (
+      <div class="slot-loc">
+        <p class="slot-loc-title">{l.name} – {l.address}</p>
+        <div class="chips">
+          {l.slots.map((s) => (
+            <label class="chip">
+              <input type="checkbox" name="disponibilites" value={`${l.name} – ${s.day} ${s.time}`} />
+              <span>{s.day} {s.time}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    ))}
+    <span class="err" data-for="disponibilites"></span>
+  </fieldset>
+
+  <div class="field">
+    <label for="message">Commentaires ou informations complémentaires <small>(facultatif)</small></label>
+    <textarea id="message" name="message" rows="4"></textarea>
+  </div>
+
+  <div class="field consent">
+    <label class="check">
+      <input type="checkbox" name="consentement" value="oui" required />
+      <span>J'accepte que ces informations soient utilisées pour être recontactée au sujet des cours. <a href={url('/confidentialite/')} target="_blank" rel="noopener">Politique de confidentialité</a> *</span>
+    </label>
+    <span class="err" data-for="consentement"></span>
+  </div>
+
+  <p class="note">Cette demande ne constitue pas une inscription : je vous rappelle personnellement pour la suite.</p>
+  <button class="btn btn-lg" type="submit">Envoyer ma demande</button>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = form?.querySelector<HTMLElement>('.form-status');
+
+  const messages: Record<string, string> = {
+    prenom: 'Merci d’indiquer votre prénom.',
+    nom: 'Merci d’indiquer votre nom.',
+    telephone: 'Merci d’indiquer un numéro de téléphone valide.',
+    email: 'Merci d’indiquer une adresse e-mail valide.',
+    cours: 'Merci de choisir un type de cours.',
+    disponibilites: 'Choisissez au moins un créneau.',
+    consentement: 'Votre accord est nécessaire pour être recontactée.',
+  };
+
+  function setError(name: string, msg: string) {
+    const el = form!.querySelector<HTMLElement>(`.err[data-for="${name}"]`);
+    if (el) el.textContent = msg;
+    form!.querySelectorAll<HTMLElement>(`[name="${name}"]`).forEach((i) => i.setAttribute('aria-invalid', msg ? 'true' : 'false'));
+  }
+
+  function validate(): string | null {
+    let first: string | null = null;
+    const fail = (name: string) => { setError(name, messages[name]); first ??= name; };
+    const val = (n: string) => (form!.elements.namedItem(n) as HTMLInputElement).value.trim();
+    Object.keys(messages).forEach((n) => setError(n, ''));
+
+    if (!val('prenom')) fail('prenom');
+    if (!val('nom')) fail('nom');
+    if (!/^\+?[0-9 ./-]{8,20}$/.test(val('telephone'))) fail('telephone');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) fail('email');
+    if (!val('cours')) fail('cours');
+    if (!form!.querySelector('input[name="disponibilites"]:checked')) fail('disponibilites');
+    if (!(form!.elements.namedItem('consentement') as HTMLInputElement).checked) fail('consentement');
+    return first;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const first = validate();
+    if (first) {
+      (form.querySelector(`[name="${first}"]`) as HTMLElement | null)?.focus();
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    status!.hidden = true;
+
+    try {
+      const key = form.dataset.key ?? '';
+      if (!key || key.startsWith('COLLER_ICI')) throw new Error('missing-key');
+
+      // Les cases à cocher multiples sont regroupées en une seule ligne lisible dans l'e-mail
+      const fd = new FormData(form);
+      const data: Record<string, string> = { access_key: key, from_name: 'Site natation' };
+      fd.forEach((v, k) => {
+        if (k === 'disponibilites') return;
+        data[k] = String(v);
+      });
+      data.disponibilites = fd.getAll('disponibilites').join('\n');
+      data.replyto = data.email;
+
+      const res = await fetch(form.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(String(res.status));
+      window.location.href = form.dataset.merci!;
+    } catch {
+      status!.hidden = false;
+      status!.className = 'form-status is-error';
+      status!.textContent = 'Une erreur est survenue. Réessayez ou appelez-moi au 0474 02 62 20.';
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma demande';
+    }
+  });
+</script>

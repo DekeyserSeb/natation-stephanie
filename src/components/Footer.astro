@@ -1,0 +1,11 @@
+---
+import { site, url } from '../data/site';
+---
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p><strong>{site.name}</strong></p>
+    <p><a href={`tel:${site.phoneLink}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p class="small"><a href={url('/mentions-legales/')}>Mentions légales</a> · <a href={url('/confidentialite/')}>Politique de confidentialité</a></p>
+    <p class="small">© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>

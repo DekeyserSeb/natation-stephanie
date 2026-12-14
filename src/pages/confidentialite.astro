@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+<Layout title={`Politique de confidentialité – ${site.name}`} noindex>
+  <Header />
+  <main id="contenu" class="page">
+    <div class="wrap narrow prose">
+      <h1>Politique de confidentialité</h1>
+      <p><strong>Modèle à relire et compléter avant la mise en ligne.</strong></p>
+      <h2>Responsable du traitement</h2>
+      <p>{site.name} – [nom du responsable] – {site.email} – {site.phone}</p>
+      <h2>Données collectées</h2>
+      <p>Via le formulaire de contact : nom, prénom, numéro de téléphone, adresse e-mail, type de cours souhaité, créneaux qui vous intéressent et commentaires éventuels.</p>
+      <h2>Finalité et base légale</h2>
+      <p>Ces données servent uniquement à répondre à votre demande de renseignements et à vous recontacter au sujet des cours. Base légale : votre consentement (case à cocher du formulaire) et les mesures précontractuelles prises à votre demande.</p>
+      <h2>Destinataires et sous-traitants</h2>
+      <p>Les données sont reçues par e-mail par le responsable du traitement. Elles transitent par le service d'envoi de formulaires Web3Forms (sous-traitant), et le site est hébergé par GitHub Pages.</p>
+      <h2>Durée de conservation</h2>
+      <p>[À définir, par exemple : 12 mois après le dernier contact.]</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou retirer votre consentement, en écrivant à {site.email}. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (autoriteprotectiondonnees.be).</p>
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise pas de cookies de suivi ni d'outil d'analyse. Les polices sont chargées depuis Google Fonts.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
