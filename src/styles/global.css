@@ -171,6 +171,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--royal); outline:
 .cal-intro { max-width: 700px; margin-inline: auto; }
 .cal-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; padding: 0; margin: .8rem 0 1.2rem; font-weight: 600; }
 .cal-legend li { display: flex; align-items: center; gap: .5rem; }
+.cal-tabs { display: flex; justify-content: center; gap: .5rem; margin: 0 0 1.2rem; }
+.cal-tab { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--royal); background: transparent; color: var(--royal); padding: .55rem 1.2rem; border-radius: 999px; }
+.cal-tab small { font-weight: 500; opacity: .8; }
+.cal-tab.active { background: var(--royal); color: #fff; }
+.cal-grid[hidden] { display: none; }
 .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
 .dot-montignies { background: var(--royal); }
 .dot-gilly { background: #e8590c; }

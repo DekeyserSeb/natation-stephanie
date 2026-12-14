@@ -6,7 +6,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Calendar from '../components/Calendar.astro';
 import DesignSwitch from '../components/DesignSwitch.astro';
 import '../styles/design-3.css';
-import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, teacher, faq } from '../data/site';
+import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, faq } from '../data/site';
 
 const img = (n: string) => url(`/images/alt/${n}`);
 ---
@@ -72,13 +72,10 @@ const img = (n: string) => url(`/images/alt/${n}`);
       </section>
 
       <section id="horaires" class="d3-sec d3-hours">
-        <div class="d3-wrap d3-two">
-          <div class="d3-hours-img reveal">
-            <img src={img('cours.webp')} alt="Cours de natation en petit groupe" loading="lazy" width="1600" height="900" />
-          </div>
-          <div>
-            <p class="d3-tag">Horaires</p>
-            <h2>Les créneaux <em>horaires</em></h2>
+        <div class="d3-wrap">
+          <p class="d3-tag">Horaires</p>
+          <h2>Les créneaux <em>horaires</em></h2>
+          <div class="d3-hours-grid">
             {locations.map((l) => {
               const days = [...new Set(l.slots.map((s) => s.day))];
               return (
@@ -91,8 +88,11 @@ const img = (n: string) => url(`/images/alt/${n}`);
                 </article>
               );
             })}
-            <p class="d3-note">Année {season.label} : de septembre à juin, hors vacances scolaires.</p>
+            <figure class="d3-hours-img reveal">
+              <img src={img('cours.webp')} alt="Cours de natation en petit groupe" loading="lazy" width="1600" height="900" />
+            </figure>
           </div>
+          <p class="d3-note">Année {season.label} : de septembre à juin, hors vacances scolaires.</p>
         </div>
       </section>
 
@@ -117,18 +117,6 @@ const img = (n: string) => url(`/images/alt/${n}`);
             ))}
           </div>
           <p class="d3-note">{pricingNote}</p>
-        </div>
-      </section>
-
-      <section id="professeur" class="d3-sec d3-teacher">
-        <div class="d3-wrap d3-two">
-          <div>
-            <p class="d3-tag">À propos</p>
-            <h2>Votre <em>professeure</em></h2>
-            <h3>{teacher.name}</h3>
-            {teacher.paragraphs.length ? teacher.paragraphs.map((p) => <p>{p}</p>) : <p>Présentation à venir.</p>}
-          </div>
-          <img class="d3-arch reveal" src={teacher.photo || img('aide.webp')} alt="Une professeure accompagne une élève dans l'eau" loading="lazy" width="890" height="476" />
         </div>
       </section>
 

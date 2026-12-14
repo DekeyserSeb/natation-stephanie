@@ -3,6 +3,7 @@ import { buildCalendar } from '../data/calendar';
 import { locations, season, vacations, holidays } from '../data/site';
 
 const months = buildCalendar();
+const modules = [months.filter((m) => m.key <= '2027-12'), months.filter((m) => m.key > '2027-12')];
 const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -19,8 +20,14 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE'
       <li><span class="dot dot-off"></span> Pas de cours</li>
     </ul>
 
-    <div class="cal-grid">
-      {months.map((m) => (
+    <div class="cal-tabs reveal" role="tablist" aria-label="Module">
+      <button type="button" role="tab" class="cal-tab active" aria-selected="true" data-tab="m1">Module 1 <small>sept. à déc.</small></button>
+      <button type="button" role="tab" class="cal-tab" aria-selected="false" data-tab="m2">Module 2 <small>janv. à juin</small></button>
+    </div>
+
+    {[{ id: 'm1', list: modules[0] }, { id: 'm2', list: modules[1] }].map((mod) => (
+    <div class="cal-grid" role="tabpanel" data-panel={mod.id} hidden={mod.id !== 'm1'}>
+      {mod.list.map((m) => (
         <article class="cal reveal">
           <header>
             <h3>{m.title}</h3>
@@ -55,6 +62,7 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE'
         </article>
       ))}
     </div>
+    ))}
 
     <div class="cal-holidays reveal">
       <h3>Pas de cours pendant</h3>
@@ -65,3 +73,18 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE'
     </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cal-tabs').forEach((tabs) => {
+    const root = tabs.parentElement!;
+    tabs.querySelectorAll<HTMLButtonElement>('.cal-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.querySelectorAll('.cal-tab').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== btn.dataset.tab));
+      });
+    });
+  });
+</script>

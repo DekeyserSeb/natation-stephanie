@@ -64,6 +64,9 @@
 .d2 #calendrier .cal-legend { justify-content: flex-start; color: var(--ink); }
 .d2 #calendrier .cal-holidays { background: rgba(255,255,255,.06); color: var(--ink); }
 .d2 #calendrier .cal-holidays h3 { color: #fff; }
+.d2 #calendrier .cal-tabs { justify-content: flex-start; }
+.d2 #calendrier .cal-tab { border-color: var(--aqua); color: var(--aqua); }
+.d2 #calendrier .cal-tab.active { background: var(--aqua); color: #04121f; }
 .d2 #calendrier .cal header h3 { color: #0b2540; }
 
 /* Tarifs */
