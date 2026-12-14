@@ -9,7 +9,6 @@ import '../styles/design-3.css';
 import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, teacher, faq } from '../data/site';
 
 const img = (n: string) => url(`/images/alt/${n}`);
-const words = ['Tous niveaux', 'Petits groupes', 'Eau à 32 °C', 'Sans chlore', '100 % féminin', 'Bienveillance'];
 ---
 <Layout title={`Design 3 – ${site.title}`} noindex>
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" />
@@ -46,10 +45,6 @@ const words = ['Tous niveaux', 'Petits groupes', 'Eau à 32 °C', 'Sans chlore',
           <span class="d3-seal">100 %<br />féminin</span>
         </div>
       </section>
-
-      <div class="d3-marquee" aria-hidden="true">
-        <div>{[...words, ...words, ...words].map((w) => <span>{w} ✦</span>)}</div>
-      </div>
 
       <section id="cours" class="d3-sec">
         <div class="d3-wrap">
