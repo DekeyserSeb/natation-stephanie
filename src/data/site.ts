@@ -98,30 +98,72 @@ export const holidays = [
   { name: "Lundi de Pentecôte", date: "2028-06-05" },
 ];
 
+/** Tarif par séance (20 €) : le prix d'un module = nombre de séances × tarif */
+export const pricePerLesson = 20;
+
+const WEEKDAY_INDEX: Record<string, number> = {
+  Dimanche: 0, Lundi: 1, Mardi: 2, Mercredi: 3, Jeudi: 4, Vendredi: 5, Samedi: 6,
+};
+
+/** Nombre de séances d'un jour de la semaine sur une période (hors vacances et jours fériés) */
+function countLessons(day: string, from: string, to: string): number {
+  let n = 0;
+  for (let d = new Date(`${from}T00:00:00Z`); d <= new Date(`${to}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) {
+    const date = d.toISOString().slice(0, 10);
+    if (d.getUTCDay() !== WEEKDAY_INDEX[day]) continue;
+    if (holidays.some((h) => h.date === date)) continue;
+    if (vacations.some((v) => date >= v.from && date <= v.to)) continue;
+    n++;
+  }
+  return n;
+}
+
+const courseDays = [...new Set(locations.flatMap((l) => l.slots.map((s) => s.day)))];
+
+function byDay(from: string, to: string) {
+  return courseDays.map((day) => {
+    const lessons = countLessons(day, from, to);
+    return { day, lessons, total: lessons * pricePerLesson };
+  });
+}
+
 export const pricing = [
   {
     id: "module-1",
     name: "Module 1",
     duration: "4 mois",
     period: "Septembre à décembre",
-    price: 220,
+    byDay: byDay("2027-09-01", "2027-12-31"),
   },
   {
     id: "module-2",
     name: "Module 2",
     duration: "6 mois",
     period: "Janvier à juin",
-    price: 330,
+    byDay: byDay("2028-01-01", "2028-06-30"),
   },
 ];
 
-export const pricingNote = "Le tarif couvre l'ensemble du module.";
+/** Année complète : seul le prix final est communiqué */
+export const fullYear = {
+  name: "Les 2 modules",
+  duration: "Année complète",
+  period: "Septembre à juin",
+  byDay: courseDays.map((day, i) => {
+    const total = pricing.reduce((sum, p) => sum + p.byDay[i].total, 0);
+    return { day, total };
+  }),
+};
+
+export const pricingNote = `Tarif : ${pricePerLesson} € par séance. Le prix du module dépend du jour choisi : aucune séance n'est donnée pendant les vacances scolaires ni les jours fériés.`;
+
+const euros = (a: { day: string; total: number }[]) => a.map((x) => `${x.day} ${x.total} €`).join(" / ");
 
 /** Types de cours proposés dans le formulaire */
 export const courseTypes = [
-  { value: "module-1", label: "Module 1 – 4 mois (septembre à décembre) – 220 €" },
-  { value: "module-2", label: "Module 2 – 6 mois (janvier à juin) – 330 €" },
-  { value: "modules-1-2", label: "Les 2 modules – année complète (septembre à juin) – 550 €" },
+  { value: "module-1", label: `Module 1 – septembre à décembre – ${pricePerLesson} € par séance (${euros(pricing[0].byDay)})` },
+  { value: "module-2", label: `Module 2 – janvier à juin – ${pricePerLesson} € par séance (${euros(pricing[1].byDay)})` },
+  { value: "modules-1-2", label: `Les 2 modules – année complète – ${euros(fullYear.byDay)}` },
   { value: "renseignements", label: "Je souhaite d'abord des renseignements" },
 ];
 

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calendar from '../components/Calendar.astro';
-import { site, season, url, locations, pricing, pricingNote, features, benefits, teacher, faq } from '../data/site';
+import { site, season, url, locations, pricing, pricePerLesson, fullYear, pricingNote, features, benefits, teacher, faq } from '../data/site';
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -103,9 +103,19 @@ const faqLd = {
             <article class="price reveal">
               <p class="price-name">{p.name}</p>
               <p class="price-meta">{p.duration} · {p.period}</p>
-              <p class="price-val">{p.price}<span> €</span></p>
+              <p class="price-val">{pricePerLesson}<span> € / séance</span></p>
+              <ul class="price-days">
+                {p.byDay.map((d) => <li><strong>{d.day}</strong> · {d.lessons} séances = {d.total} €</li>)}
+              </ul>
             </article>
           ))}
+          <article class="price reveal">
+            <p class="price-name">{fullYear.name}</p>
+            <p class="price-meta">{fullYear.duration} · {fullYear.period}</p>
+            <ul class="price-days price-final">
+              {fullYear.byDay.map((d) => <li><strong>{d.day}</strong> · {d.total} €</li>)}
+            </ul>
+          </article>
         </div>
         <p class="center reveal">{pricingNote}</p>
       </div>

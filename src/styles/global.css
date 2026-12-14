@@ -111,7 +111,10 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--night); text-align: cen
 .price-name { font-family: var(--font-title); text-transform: uppercase; font-size: 1.4rem; color: var(--night); margin: 0; }
 .price-meta { margin: .1rem 0 .5rem; color: #3b4a7a; }
 .price-val { font-family: var(--font-title); font-size: 3.2rem; color: var(--royal); margin: 0; line-height: 1; }
-.price-val span { font-size: 2rem; }
+.price-val span { font-size: 1.1rem; }
+.price-days { list-style: none; margin: .6rem 0 0; padding: 0; color: var(--night); }
+.price-days li { padding: .15rem 0; }
+.price-final { font-family: var(--font-title); font-size: 1.6rem; color: var(--royal); }
 .section .center { margin-top: 1rem; }
 
 .teacher { display: flex; gap: 1.5rem; align-items: center; background: #fff; border-radius: var(--radius); padding: 1.3rem 1.6rem; }
