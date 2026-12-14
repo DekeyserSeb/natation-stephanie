@@ -175,7 +175,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--royal); outline:
 .cal-tab { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--royal); background: transparent; color: var(--royal); padding: .55rem 1.2rem; border-radius: 999px; }
 .cal-tab small { font-weight: 500; opacity: .8; }
 .cal-tab.active { background: var(--royal); color: #fff; }
-.cal-grid[hidden] { display: none; }
+.cal-grid[hidden], .cal-panel[hidden] { display: none; }
 .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
 .dot-montignies { background: var(--royal); }
 .dot-gilly { background: #e8590c; }

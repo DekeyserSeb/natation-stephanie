@@ -4,6 +4,11 @@ import { locations, season, vacations, holidays } from '../data/site';
 
 const months = buildCalendar();
 const modules = [months.filter((m) => m.key <= '2027-12'), months.filter((m) => m.key > '2027-12')];
+// Les vacances de Noël (jusqu'au 9 janvier) appartiennent au module 1
+const vacs1 = vacations.filter((v) => v.from <= '2027-12-31');
+const vacs2 = vacations.filter((v) => v.from > '2027-12-31');
+const hols1 = holidays.filter((h) => h.date <= '2027-12-31');
+const hols2 = holidays.filter((h) => h.date > '2027-12-31');
 const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -26,7 +31,8 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE'
     </div>
 
     {[{ id: 'm1', list: modules[0] }, { id: 'm2', list: modules[1] }].map((mod) => (
-    <div class="cal-grid" role="tabpanel" data-panel={mod.id} hidden={mod.id !== 'm1'}>
+    <div class="cal-panel" role="tabpanel" data-panel={mod.id} hidden={mod.id !== 'm1'}>
+    <div class="cal-grid">
       {mod.list.map((m) => (
         <article class="cal reveal">
           <header>
@@ -62,15 +68,19 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('fr-BE'
         </article>
       ))}
     </div>
-    ))}
 
-    <div class="cal-holidays reveal">
+    <div class="cal-holidays">
       <h3>Pas de cours pendant</h3>
       <ul>
-        {vacations.map((v) => <li><strong>{v.name}</strong> : du {fmt(v.from)} au {fmt(v.to)}</li>)}
-        {holidays.map((h) => <li><strong>{h.name}</strong> : {fmt(h.date)}</li>)}
+        {(mod.id === 'm1' ? [...vacs1, ...hols1] : [...vacs2, ...hols2])
+          .sort((a, b) => ('from' in a ? a.from : a.date).localeCompare('from' in b ? b.from : b.date))
+          .map((x) => (
+          <li><strong>{x.name}</strong> : {'from' in x ? `du ${fmt(x.from)} au ${fmt(x.to)}` : fmt(x.date)}</li>
+        ))}
       </ul>
     </div>
+    </div>
+    ))}
   </div>
 </section>
 
