@@ -72,7 +72,7 @@ const faqLd = {
               <article class="loc reveal">
                 <header>
                   <h3>{l.name}</h3>
-                  <p><Icon name="pin" /> {l.address}, {l.city}</p>
+                  <p><Icon name="pin" /> {l.address}, {l.postalCode} {l.city}</p>
                 </header>
                 <div class="days">
                   {days.map((d) => (
@@ -154,7 +154,7 @@ const faqLd = {
           <p>Laissez-moi vos coordonnées et vos disponibilités : je vous rappelle personnellement.</p>
           <p class="big-phone"><a href={`tel:${site.phoneLink}`}><Icon name="phone" /> {site.phone}</a></p>
           <p><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></p>
-          {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.city}</p>)}
+          {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.postalCode} {l.city}</p>)}
         </div>
         <div class="contact-form reveal">
           <ContactForm />

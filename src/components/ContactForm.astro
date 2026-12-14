@@ -49,7 +49,7 @@ import { locations, courseTypes, formConfig, url } from '../data/site';
     <legend>Jours et horaires qui m'intéressent * <small>(plusieurs choix possibles)</small></legend>
     {locations.map((l) => (
       <div class="slot-loc">
-        <p class="slot-loc-title">{l.name} – {l.address}</p>
+        <p class="slot-loc-title">{l.name} – {l.address}, {l.postalCode}</p>
         <div class="chips">
           {l.slots.map((s) => (
             <label class="chip">

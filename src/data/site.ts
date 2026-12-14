@@ -40,6 +40,7 @@ export interface Location {
   id: string;
   name: string;
   address: string;
+  postalCode: string;
   city: string;
   slots: Slot[];
 }
@@ -49,6 +50,7 @@ export const locations: Location[] = [
     id: "montignies",
     name: "Montignies-sur-Sambre",
     address: "Rue des Prêys 86",
+    postalCode: "6061",
     city: "Montignies-sur-Sambre",
     slots: [
       { id: "montignies-lundi-13h", day: "Lundi", time: "13h00 à 14h00" },
@@ -61,6 +63,7 @@ export const locations: Location[] = [
     id: "gilly",
     name: "Gilly",
     address: "Rue des Hamendes 42",
+    postalCode: "6060",
     city: "Gilly",
     slots: [
       { id: "gilly-dimanche-1630", day: "Dimanche", time: "16h30 à 17h30" },

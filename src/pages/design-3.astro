@@ -81,7 +81,7 @@ const img = (n: string) => url(`/images/alt/${n}`);
               return (
                 <article class="d3-loc reveal">
                   <h3>{l.name}</h3>
-                  <p class="d3-addr"><Icon name="pin" /> {l.address}, {l.city}</p>
+                  <p class="d3-addr"><Icon name="pin" /> {l.address}, {l.postalCode} {l.city}</p>
                   {days.map((d) => (
                     <p class="d3-row"><strong>{d}</strong> {l.slots.filter((s) => s.day === d).map((s) => <span>{s.time}</span>)}</p>
                   ))}
@@ -138,7 +138,7 @@ const img = (n: string) => url(`/images/alt/${n}`);
             <p>Laissez-moi vos coordonnées et vos disponibilités : je vous rappelle personnellement.</p>
             <p class="d3-phone"><a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
             <p><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></p>
-            {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.city}</p>)}
+            {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.postalCode} {l.city}</p>)}
           </div>
           <div class="contact-form reveal"><ContactForm /></div>
         </div>
