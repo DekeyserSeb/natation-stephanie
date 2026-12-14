@@ -83,6 +83,7 @@ import { locations, courseTypes, formConfig, url } from '../data/site';
 
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const loadedAt = Date.now();
   const status = form?.querySelector<HTMLElement>('.form-status');
 
   const messages: Record<string, string> = {
@@ -125,6 +126,29 @@ import { locations, courseTypes, formConfig, url } from '../data/site';
       return;
     }
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fail = (msg: string) => {
+      status!.hidden = false;
+      status!.className = 'form-status is-error';
+      status!.textContent = msg;
+    };
+
+    // Anti-spam : le piège à robots rempli, ou un formulaire envoyé trop vite, est ignoré sans alerter le robot
+    const trap = (form.elements.namedItem('botcheck') as HTMLInputElement).checked;
+    if (trap || Date.now() - loadedAt < 4000) {
+      window.location.href = form.dataset.merci!;
+      return;
+    }
+    const comment = (form.elements.namedItem('message') as HTMLTextAreaElement | null)?.value ?? '';
+    if ((comment.match(/https?:\/\/|www\./gi) ?? []).length > 0) {
+      fail('Les liens ne sont pas acceptés dans le message. Merci de les retirer.');
+      return;
+    }
+    const sent: number[] = JSON.parse(localStorage.getItem('sent') ?? '[]').filter((t: number) => Date.now() - t < 3600000);
+    if (sent.length >= 3) {
+      fail('Vous avez déjà envoyé plusieurs demandes. Merci de patienter ou d\u2019appeler le 0474 02 62 20.');
+      return;
+    }
+
     btn.disabled = true;
     btn.textContent = 'Envoi en cours…';
     status!.hidden = true;
@@ -150,11 +174,10 @@ import { locations, courseTypes, formConfig, url } from '../data/site';
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error(String(res.status));
+      localStorage.setItem('sent', JSON.stringify([...sent, Date.now()]));
       window.location.href = form.dataset.merci!;
     } catch {
-      status!.hidden = false;
-      status!.className = 'form-status is-error';
-      status!.textContent = 'Une erreur est survenue. Réessayez ou appelez-moi au 0474 02 62 20.';
+      fail('Une erreur est survenue. Réessayez ou appelez-moi au 0474 02 62 20.');
       btn.disabled = false;
       btn.textContent = 'Envoyer ma demande';
     }

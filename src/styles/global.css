@@ -210,6 +210,36 @@ input:focus, select:focus, textarea:focus { border-color: var(--royal); outline:
   .teacher { flex-direction: column; text-align: center; }
   .section { padding: 2.5rem 0; }
 }
+@media (max-width: 600px) {
+  .wrap { width: min(1160px, 94%); }
+  .brand { font-size: 1.1rem; gap: .5rem; }
+  .brand img { width: 46px; }
+  .hero { padding: 5rem 0 3.5rem; }
+  .hero-in { gap: 1.5rem; }
+  .hero-text { text-align: center; }
+  .lead { margin-inline: auto; }
+  .cta { justify-content: center; }
+  .cta .btn { width: 100%; justify-content: center; }
+  .badge { font-size: 1.2rem; }
+  .hero-visual { width: min(260px, 72%); }
+  .f1 { left: -22%; }
+  .f2 { right: -18%; }
+  .float { padding: .5rem .7rem; font-size: .75rem; }
+  .float strong { font-size: 1.4rem; }
+  .locations { grid-template-columns: 1fr; }
+  .prices { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .contact-form { padding: 1.1rem 1rem; }
+  .big-phone { font-size: 1.9rem; }
+  .chip span { padding: .45rem .8rem; font-size: .9rem; }
+  .btn-lg { padding: .85rem 1.3rem; }
+  .teacher img { width: 150px; }
+  .page { padding-top: 6rem; }
+}
+@media (max-width: 380px) {
+  .brand span, .brand { font-size: 1rem; }
+  .nav .btn { width: 100%; justify-content: center; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

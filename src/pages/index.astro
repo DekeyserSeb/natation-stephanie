@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calendar from '../components/Calendar.astro';
-import { site, season, url, locations, pricing, pricePerLesson, fullYear, pricingNote, features, benefits, teacher, faq } from '../data/site';
+import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, teacher, faq } from '../data/site';
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -20,7 +20,6 @@ const faqLd = {
     <section class="hero">
       <div class="wrap hero-in">
         <div class="hero-text">
-          <p class="eyebrow reveal">{site.name}</p>
           <h1 class="reveal">Des heures<br /><span class="script">de nage</span></h1>
           <p class="badge reveal">Cours 100 % féminin</p>
           <p class="lead reveal">Natation tous niveaux en petits groupes, dans une piscine privée chauffée à 32 °C et sans chlore.</p>
@@ -109,13 +108,6 @@ const faqLd = {
               </ul>
             </article>
           ))}
-          <article class="price reveal">
-            <p class="price-name">{fullYear.name}</p>
-            <p class="price-meta">{fullYear.duration} · {fullYear.period}</p>
-            <ul class="price-days price-final">
-              {fullYear.byDay.map((d) => <li><strong>{d.day}</strong> · {d.total} €</li>)}
-            </ul>
-          </article>
         </div>
         <p class="center reveal">{pricingNote}</p>
       </div>
