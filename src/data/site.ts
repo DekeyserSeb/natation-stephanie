@@ -23,7 +23,7 @@ export const site = {
  */
 export const formConfig = {
   endpoint: "https://api.web3forms.com/submit",
-  accessKey: "COLLER_ICI_LA_CLE_WEB3FORMS",
+  accessKey: "e779acb7-a7ef-463a-b1a2-cb06df11ed56", // gitleaks:allow (clé publique Web3Forms)
 };
 
 /** Préfixe un chemin avec le dossier de publication (nécessaire sur GitHub Pages). */
