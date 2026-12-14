@@ -121,6 +121,7 @@ export const pricingNote = "Le tarif couvre l'ensemble du module.";
 export const courseTypes = [
   { value: "module-1", label: "Module 1 – 4 mois (septembre à décembre) – 220 €" },
   { value: "module-2", label: "Module 2 – 6 mois (janvier à juin) – 330 €" },
+  { value: "modules-1-2", label: "Les 2 modules – année complète (septembre à juin) – 550 €" },
   { value: "renseignements", label: "Je souhaite d'abord des renseignements" },
 ];
 
