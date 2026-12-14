@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Calendar from '../components/Calendar.astro';
+import DesignSwitch from '../components/DesignSwitch.astro';
 import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, teacher, faq } from '../data/site';
 
 const faqLd = {
@@ -162,4 +163,5 @@ const faqLd = {
     </section>
   </main>
   <Footer />
+  <DesignSwitch current={1} />
 </Layout>

@@ -1,0 +1,22 @@
+---
+import { url } from '../data/site';
+interface Props { current: 1 | 2 | 3 }
+const { current } = Astro.props;
+const designs = [
+  { n: 1, label: 'Design 1', href: url('/') },
+  { n: 2, label: 'Design 2', href: url('/design-2/') },
+  { n: 3, label: 'Design 3', href: url('/design-3/') },
+];
+---
+<nav class="design-switch" aria-label="Changer de design">
+  <span>Design</span>
+  {designs.map((d) => (
+    <a href={d.href} aria-current={d.n === current ? 'page' : undefined} aria-label={d.label}>{d.n}</a>
+  ))}
+</nav>
+<style is:global>
+  .design-switch { position: fixed; right: 12px; bottom: 12px; z-index: 200; display: flex; align-items: center; gap: .3rem; padding: .3rem .4rem .3rem .8rem; background: rgba(10,20,50,.88); color: #fff; border-radius: 999px; font: 600 .8rem/1 system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.3); backdrop-filter: blur(8px); }
+  .design-switch a { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #fff; text-decoration: none; }
+  .design-switch a:hover { background: rgba(255,255,255,.2); }
+  .design-switch a[aria-current] { background: #fff; color: #0a1f5c; }
+</style>

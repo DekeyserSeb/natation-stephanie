@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Calendar from '../components/Calendar.astro';
+import DesignSwitch from '../components/DesignSwitch.astro';
+import '../styles/design-2.css';
+import { site, season, url, locations, pricing, pricePerLesson, pricingNote, features, benefits, teacher, faq } from '../data/site';
+
+const img = (n: string) => url(`/images/alt/${n}`);
+---
+<Layout title={`Design 2 – ${site.title}`} noindex>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" />
+  <div class="d2">
+    <header class="d2-bar">
+      <a class="d2-brand" href={url('/design-2/')}><img src={url('/images/logo.png')} alt="" width="44" height="29" /> {site.name}</a>
+      <nav aria-label="Navigation">
+        <a href="#cours">Cours</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#calendrier">Calendrier</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">FAQ</a>
+        <a class="d2-pill" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="d2-hero" style={`--img:url(${img('sousmarine.webp')})`}>
+        <div class="d2-hero-in">
+          <p class="d2-kicker">Cours de natation 100 % féminin</p>
+          <h1>Glisser,<br /><em>respirer,</em><br />s'élancer.</h1>
+          <p class="d2-lead">Natation tous niveaux en petits groupes, dans une piscine privée chauffée à 32 °C et sans chlore.</p>
+          <div class="d2-cta">
+            <a class="d2-btn" href="#contact">Demander des renseignements</a>
+            <a class="d2-btn d2-ghost" href={`tel:${site.phoneLink}`}><Icon name="phone" /> {site.phone}</a>
+          </div>
+        </div>
+        <ul class="d2-stats">
+          <li><strong>6</strong> femmes max</li>
+          <li><strong>32°</strong> eau chauffée</li>
+          <li><strong>0</strong> chlore</li>
+          <li><strong>100 %</strong> féminin</li>
+        </ul>
+      </section>
+
+      <section id="cours" class="d2-sec d2-split">
+        <img class="d2-photo reveal" src={img('cours.webp')} alt="Une professeure guide une élève dans l'eau" loading="lazy" width="1600" height="900" />
+        <div class="reveal">
+          <h2>Nager, <em>autrement</em></h2>
+          <ol class="d2-list">
+            {features.map((f, i) => (
+              <li><span>0{i + 1}</span><div><h3>{f.title}</h3><p>{f.text}</p></div></li>
+            ))}
+          </ol>
+          <ul class="d2-checks">
+            {benefits.map((b) => <li><Icon name="check" /> {b}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="horaires" class="d2-sec d2-hours" style={`--img:url(${img('oasis.webp')})`}>
+        <div class="d2-hours-in">
+          <h2 class="reveal">Les créneaux <em>horaires</em></h2>
+          <div class="d2-locs">
+            {locations.map((l) => {
+              const days = [...new Set(l.slots.map((s) => s.day))];
+              return (
+                <article class="d2-glass reveal">
+                  <h3>{l.name}</h3>
+                  <p class="d2-addr"><Icon name="pin" /> {l.address}, {l.city}</p>
+                  {days.map((d) => (
+                    <div class="d2-day">
+                      <span>{d}</span>
+                      <ul>{l.slots.filter((s) => s.day === d).map((s) => <li>{s.time}</li>)}</ul>
+                    </div>
+                  ))}
+                </article>
+              );
+            })}
+          </div>
+          <p class="d2-note reveal">Année {season.label} : de septembre à juin, hors vacances scolaires.</p>
+        </div>
+      </section>
+
+      <Calendar />
+
+      <section id="tarifs" class="d2-sec">
+        <div class="d2-wrap">
+          <h2 class="reveal">Nos <em>tarifs</em></h2>
+          <div class="d2-prices">
+            {pricing.map((p) => (
+              <article class="d2-price reveal">
+                <p class="d2-meta">{p.name} · {p.period}</p>
+                <p class="d2-big">{pricePerLesson}<span> € / séance</span></p>
+                <ul>
+                  {p.byDay.map((d) => <li><span>{d.day}</span><span>{d.lessons} séances</span><strong>{d.total} €</strong></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p class="d2-note reveal">{pricingNote}</p>
+        </div>
+      </section>
+
+      <section id="professeur" class="d2-sec d2-teacher">
+        <div class="d2-wrap d2-split">
+          <img class="d2-photo d2-tall reveal" src={teacher.photo || img('aide.webp')} alt="Une professeure accompagne une élève dans l'eau" loading="lazy" width="890" height="476" />
+          <div class="reveal">
+            <h2>Votre <em>professeure</em></h2>
+            <h3>{teacher.name}</h3>
+            {teacher.paragraphs.length ? teacher.paragraphs.map((p) => <p>{p}</p>) : <p>Présentation à venir.</p>}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="d2-sec">
+        <div class="d2-wrap d2-narrow">
+          <h2 class="reveal">Questions <em>fréquentes</em></h2>
+          {faq.map((f) => (
+            <details class="reveal"><summary>{f.q}</summary><p>{f.a}</p></details>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" class="d2-sec d2-contact" style={`--img:url(${img('bonnet.webp')})`}>
+        <div class="d2-wrap d2-contact-in">
+          <div class="reveal">
+            <h2>Rejoignez <em>les cours</em></h2>
+            <p>Laissez-moi vos coordonnées et vos disponibilités : je vous rappelle personnellement.</p>
+            <p class="d2-phone"><a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
+            <p><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></p>
+            {locations.map((l) => <p><Icon name="pin" /> {l.address}, {l.city}</p>)}
+          </div>
+          <div class="contact-form reveal"><ContactForm /></div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+  <DesignSwitch current={2} />
+</Layout>
